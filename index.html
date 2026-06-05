@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ID's Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: ['attribute', '[data-theme="dark"]'],
+      theme: { extend: {
+        fontFamily: { display: ['Syne','sans-serif'], body: ['DM Sans','sans-serif'], mono: ['DM Mono','monospace'] }
+      }}
+    }
+  </script>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close">&#215;</button>
+  <button id="lightbox-prev">&#8249;</button>
+  <img id="lightbox-img" src="" alt=""/>
+  <button id="lightbox-next">&#8250;</button>
+  <div id="lightbox-info"><p id="lb-name"></p><span id="lb-cat"></span></div>
+</div>
+
+<!-- SIDEBAR BACKDROP (mobile) -->
+<div id="sidebar-backdrop"></div>
+
+<div id="app">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside id="sidebar">
+    <div>
+      <h1 class="font-extrabold text-[25px]">ID's Gallery</h1>
+
+      <p class="nav-section-label">Navigation Library</p>
+      <button class="nav-link active js-filter-nav" data-filter="all">
+        All photos <span class="count" id="count-all">(0)</span>
+      </button>
+      <button class="nav-link js-filter-nav" data-filter="Favorites">Favorites</button>
+      <button class="nav-link js-filter-nav" data-filter="Hidden">Hidden</button>
+      <button class="nav-link js-filter-nav" data-filter="RecentlyDeleted">Recently Deleted <span class="count" id="count-deleted">(0)</span></button>
+      <button class="nav-link js-filter-nav" data-filter="Duplicates">Duplicates</button>
+
+      <p class="nav-section-label">Collections</p>
+      <button class="nav-link js-filter-nav" data-filter="Cars">Cars</button>
+      <button class="nav-link js-filter-nav" data-filter="Architecture">Architecture</button>
+      <button class="nav-link js-filter-nav" data-filter="Wallpapers">Wallpapers</button>
+      <button class="nav-link js-filter-nav" data-filter="Personal">Personal</button>
+
+      <p class="nav-section-label">My Collections</p>
+      <button class="nav-link js-filter-nav" data-filter="Memories">💭 Memories</button>
+      <button class="nav-link js-filter-nav" data-filter="Pinned">📌 Pinned</button>
+      <button class="nav-link js-filter-nav" data-filter="Albums">🗂 Albums</button>
+      <button class="nav-link js-filter-nav" data-filter="Shared Albums">🔗 Shared Albums</button>
+
+      <p class="nav-section-label">Wallpaper Suggestions</p>
+      <button class="nav-link" onclick="setWallpaperSuggestion()">View Suggestions</button>
+    </div>
+
+    <div>
+      <div class="storage-bar mb-1"><div class="storage-fill"></div></div>
+      <p class="text-[0.7rem] text-[var(--muted)]">Storage: 1.2 GB of 5 GB used</p>
+      <p class="text-[.6rem] text-[var(--muted)] mt-[.5rem]">© 2026 ID Gallery</p>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN COLUMN ═══ -->
+  <div id="main-col">
+
+    <!-- FIXED TOPBAR -->
+    <nav id="topbar">
+
+      <!-- Row 1: hamburger + search + dark mode + upload -->
+      <div class="top-row flex items-center gap-2 mb-2">
+        <button id="ham-btn" aria-label="Menu">
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+        </button>
+
+        <div class="relative flex-1 max-w-xs">
+          <svg style="position:absolute;left:.6rem;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z"/></svg>
+          <input id="search-input" class="tb-input" type="text" placeholder="Search photos..."/>
+        </div>
+
+        <div class="flex items-center gap-1 ml-auto">
+          <span class="text-[.9rem]" id="theme-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4 text-black">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+            </svg>
+          </span>
+          <button id="theme-toggle" aria-label="Toggle dark mode"><span class="knob"></span></button>
+          <button class="tb-btn primary" onclick="openUploadModal()">
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 8.25H7.5a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25H15m0-3-3-3m0 0-3 3m3-3V15"/></svg>
+            <span>Upload</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: selection toolbar -->
+      <div id="selection-bar" class="flex items-center gap-2 flex-wrap mb-2 p-2 rounded-xl" class="bg-[var(--surface2)] border border-[1px solid var(--border)] none transition all .25s ease">
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" id="select-all-cb" style="accent-color:var(--accent);width:14px;height:14px;"/>
+          <span id="sel-label" style="font-size:.75rem;font-weight:600;color:var(--text);">0 selected</span>
+        </label>
+        <div class="flex items-center gap-1 flex-wrap" style="border-left:1px solid var(--border);padding-left:.5rem;margin-left:.25rem;position:relative;" id="normal-actions">
+
+          <!-- MOVE with dropdown -->
+          <div style="position:relative;" id="move-wrap">
+            <button class="tb-btn" id="btn-move" onclick="toggleMoveMenu()">
+              <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.008 1.24l.885 1.77a2.25 2.25 0 0 0 2.007 1.24h1.98a2.25 2.25 0 0 0 2.007-1.24l.885-1.77a2.25 2.25 0 0 1 2.007-1.24h3.86m-18 0h18m-18 0V6.75A2.25 2.25 0 0 1 4.5 4.5h15a2.25 2.25 0 0 1 2.25 2.25V13.5m-18 0V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18v-4.5"/></svg>
+              <span>Move ▾</span>
+            </button>
+            <div id="move-menu" style="display:none;position:absolute;top:calc(100% + 4px);left:0;z-index:100;background:var(--surface);border:1.5px solid var(--border);border-radius:.625rem;box-shadow:0 8px 24px var(--shadow);min-width:160px;overflow:hidden;">
+              <p style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:.5rem .75rem .25rem;">Move to collection</p>
+              <button class="move-dest" data-dest="Favorites">★ Favorites</button>
+              <button class="move-dest" data-dest="Memories">💭 Memories</button>
+              <button class="move-dest" data-dest="Pinned">📌 Pinned</button>
+              <button class="move-dest" data-dest="Albums">🗂 Albums</button>
+              <button class="move-dest" data-dest="Shared Albums">🔗 Shared Albums</button>
+              <button class="move-dest" data-dest="Cars">🚗 Cars</button>
+              <button class="move-dest" data-dest="Architecture">🏛 Architecture</button>
+              <button class="move-dest" data-dest="Wallpapers">🖼 Wallpapers</button>
+              <button class="move-dest" data-dest="Personal">👤 Personal</button>
+            </div>
+          </div>
+
+          <!-- DELETE -->
+          <button class="tb-btn danger" id="btn-delete" onclick="deleteSelected()">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.34 9m-4.72 0-.34-9m9.96-3.75H4.5m15 0-1.2 13A2.25 2.25 0 0 1 16.08 21H7.92a2.25 2.25 0 0 1-2.222-1.75L4.5 5.25m15 0H5.25M9.75 3h4.5"/></svg>
+            <span>Delete</span>
+          </button>
+
+          <!-- FAVORITE -->
+          <button class="tb-btn" id="btn-fav" onclick="favoriteSelected()">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
+            <span>Favorite</span>
+          </button>
+
+          <!-- DOWNLOAD -->
+          <button class="tb-btn" onclick="downloadSelected()">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            <span>Download</span>
+          </button>
+
+          <!-- HIDE -->
+          <button class="tb-btn" onclick="hideSelected()" title="Move selected to Hidden">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>
+            <span>Hide</span>
+          </button>
+
+          <!-- DUPLICATE -->
+          <button class="tb-btn" onclick="duplicateSelected()" title="Duplicate selected photos">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"/></svg>
+            <span>Duplicate</span>
+          </button>
+        </div>
+        <span id="path-label" style="font-size:.65rem;color:var(--muted);margin-left:auto;">/All Photos (0/0)</span>
+      </div>
+
+      <!-- Row 3: filter / sort / view controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <select class="tb-select" id="sort-select">
+          <option value="default">Sort: Recently Added</option>
+          <option value="name">Sort: Name A–Z</option>
+          <option value="category">Sort: Category</option>
+        </select>
+        <select class="tb-select" id="filter-select">
+          <option value="all">All Items</option>
+          <option value="Cars">Cars</option>
+          <option value="Architecture">Architecture</option>
+          <option value="Wallpapers">Wallpapers</option>
+          <option value="Personal">Personal</option>
+          <option value="Favorites">Favorites</option>
+          <option value="Memories">Memories</option>
+          <option value="Pinned">Pinned</option>
+          <option value="Albums">Albums</option>
+          <option value="Shared Albums">Shared Albums</option>
+        </select>
+        <select class="tb-select" id="grid-select">
+          <option value="auto">Grid: Auto</option>
+          <option value="large">Grid: Large</option>
+          <option value="small">Grid: Small</option>
+        </select>
+        <button class="tb-btn active-sel" id="btn-select-mode" onclick="toggleSelectMode()">
+          <svg id="select-btn-icon" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          <span id="select-btn-text">Select</span>
+        </button>
+        <span id="count-badge" style="font-size:.7rem;color:var(--muted);margin-left:auto;font-family:'DM Mono',monospace;">0 photos</span>
+      </div>
+    </nav>
+
+    <!-- SCROLLABLE PHOTO GRID -->
+    <div id="grid-scroll">
+      <div id="photo-grid"></div>
+      <div id="empty-state">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+        <p style="font-weight:600;font-size:.9rem;">No photos found</p>
+        <p style="font-size:.8rem;margin-top:.25rem;">Try a different search or filter</p>
+      </div>
+    </div>
+
+    <!-- FLOATING ACTION BAR (Recently Deleted & Duplicates) -->
+    <div id="float-action-bar">
+      <!-- Recently Deleted actions -->
+      <div id="trash-actions" style="display:none;">
+        <button class="fab-btn recover-btn" onclick="recoverSelected()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"/></svg>
+          Recover
+        </button>
+        <button class="fab-btn perm-delete-btn" onclick="permanentlyDeleteSelected()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.34 9m-4.72 0-.34-9m9.96-3.75H4.5m15 0-1.2 13A2.25 2.25 0 0 1 16.08 21H7.92a2.25 2.25 0 0 1-2.222-1.75L4.5 5.25m15 0H5.25M9.75 3h4.5"/></svg>
+          Delete Permanently
+        </button>
+      </div>
+      <!-- Duplicates actions -->
+      <div id="dup-actions" style="display:none;">
+        <button class="fab-btn recover-btn" onclick="removeDuplicate()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"/></svg>
+          Remove (Return Original)
+        </button>
+        <button class="fab-btn perm-delete-btn" onclick="deleteDuplicate()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.34 9m-4.72 0-.34-9m9.96-3.75H4.5m15 0-1.2 13A2.25 2.25 0 0 1 16.08 21H7.92a2.25 2.25 0 0 1-2.222-1.75L4.5 5.25m15 0H5.25M9.75 3h4.5"/></svg>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="photos.js"></script>
+<script src="script.js"></script>
+
+<!-- ══ UPLOAD MODAL ══ -->
+<div id="upload-modal">
+  <div id="upload-modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+      <h2 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text);">Upload Photos</h2>
+      <button onclick="closeUploadModal()" style="background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--muted);">×</button>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:.5rem;margin-bottom:1.1rem;">
+      <button class="upload-tab-btn active" id="tab-device" onclick="switchUploadTab('device')">📁 From Device</button>
+      <button class="upload-tab-btn" id="tab-url" onclick="switchUploadTab('url')">🔗 From URL</button>
+    </div>
+
+    <!-- Device panel -->
+    <div id="upload-device-panel">
+      <div id="upload-drop-zone" onclick="document.getElementById('file-input').click()">
+        <svg style="width:36px;height:36px;margin:0 auto .75rem;color:var(--muted)" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/></svg>
+        <p style="font-size:.85rem;font-weight:600;color:var(--text);">Click to browse or drag & drop</p>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:.25rem;">JPG, PNG, WEBP, GIF and all image formats supported</p>
+      </div>
+
+      <!-- Confirm upload -->
+
+      <div id="upload-confirm-row" style="margin-top:1rem;gap:.5rem;display:flex;flex-direction:row;">
+        <button onclick="confirmUpload()" style="flex:1;padding:.6rem;border-radius:.625rem;background:var(--accent);color:#fff;font-weight:600;font-size:.85rem;border:none;cursor:pointer;">Add to Gallery</button>
+        <button onclick="clearUploadQueue()" style="padding:.6rem 1.25rem;border-radius:.625rem;background:var(--surface2);color:var(--muted);font-size:.85rem;border:1px solid var(--border);cursor:pointer;">Clear</button>
+      </div>
+      <input type="file" id="file-input" multiple accept="image/*" style="display:none"/>
+    </div>
+
+    <!-- URL panel -->
+    <div id="upload-url-panel" style="display:none;">
+      <input id="upload-url-input" type="url" placeholder="Paste image URL — e.g. https://example.com/photo.jpg"/>
+      <div style="display:flex;gap:.5rem;">
+        <input id="upload-url-name" type="text" placeholder="Photo name (optional)" style="flex:1;padding:.55rem .75rem;border-radius:.5rem;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:.82rem;font-family:'DM Sans',sans-serif;" />
+        <select id="upload-url-cat" style="padding:.55rem .65rem;border-radius:.5rem;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:.82rem;font-family:'DM Sans',sans-serif;">
+          <option value="Uploads">Uploads</option>
+          <option value="Cars">Cars</option>
+          <option value="Architecture">Architecture</option>
+          <option value="Wallpapers">Wallpapers</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </div>
+      <button onclick="addFromUrl()" style="width:100%;margin-top:.65rem;padding:.6rem;border-radius:.625rem;background:var(--accent);color:#fff;font-weight:600;font-size:.85rem;border:none;cursor:pointer;">Add Photo from URL</button>
+    </div>
+
+    <!-- Preview thumbnails -->
+    <div id="upload-preview-grid"></div>
+    
+</div>
+
+<!-- ══ CONFIRM DIALOG ══ -->
+<div id="confirm-dialog">
+  <div id="confirm-box">
+    <h3 id="confirm-title">Confirm</h3>
+    <p id="confirm-msg">Are you sure?</p>
+    <div class="flex gap-[.75rem] justify-center">
+      <button id="confirm-ok" style="padding:.55rem 1.5rem;border-radius:.5rem;background:var(--danger);color:#fff;font-weight:600;font-size:.82rem;border:none;cursor:pointer;">Yes, Delete</button>
+      <button onclick="closeConfirm()" style="padding:.55rem 1.5rem;border-radius:.5rem;background:var(--surface2);color:var(--text);font-size:.82rem;border:1px solid var(--border);cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

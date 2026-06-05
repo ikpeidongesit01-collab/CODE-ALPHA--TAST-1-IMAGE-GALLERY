@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A1A1E"/>
+      <stop offset="50%" stop-color="#2E2E35"/>
+      <stop offset="100%" stop-color="#1A1A1E"/>
+    </linearGradient>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <filter id="drop-shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="#0F0F10"/>
+
+  <rect width="1200" height="70" fill="#1A1A1E"/>
+  <line x1="0" y1="70" x2="1200" y2="70" stroke="#2E2E35" stroke-width="1"/>
+
+  <g transform="translate(30, 20)">
+    <rect width="30" height="30" rx="6" fill="url(#gradient1)"/>
+    <circle cx="15" cy="15" r="6" fill="none" stroke="#F3F4F6" stroke-width="2"/>
+    <circle cx="18" cy="11" r="1.5" fill="#F3F4F6"/>
+    <text x="42" y="22" font-family="system-ui, sans-serif" font-weight="700" font-size="18" fill="#F3F4F6" letter-spacing="0.5">IMAGE GALLERY</text>
+  </g>
+
+  <g transform="translate(240, 15)">
+    <rect width="450" height="40" rx="8" fill="#2E2E35"/>
+    <circle cx="25" cy="20" r="5" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+    <line x1="29" y1="24" x2="35" y2="30" stroke="#9CA3AF" stroke-width="2"/>
+    <text x="45" y="25" font-family="system-ui, sans-serif" font-size="14" fill="#9CA3AF">Search images, tags, albums...</text>
+  </g>
+
+  <g transform="translate(930, 15)">
+    <rect width="110" height="40" rx="8" fill="#3B82F6"/>
+    <text x="55" y="24" font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#FFFFFF" text-anchor="middle">↑ Upload</text>
+  </g>
+  <g transform="translate(1065, 23)">
+    <path d="M0 12 A 10 10 0 1 1 14 22 A 8 8 0 1 0 0 12 Z" fill="#60A5FA"/>
+  </g>
+  <g transform="translate(1120, 15)">
+    <circle cx="20" cy="20" r="18" fill="#2E2E35"/>
+    <text x="20" y="25" font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#60A5FA" text-anchor="middle">PT</text>
+  </g>
+
+
+  <g transform="translate(0, 70)">
+    <rect width="1200" height="50" fill="#141416"/>
+    <line x1="0" y1="50" x2="1200" y2="50" stroke="#2E2E35" stroke-width="1"/>
+    
+    <g transform="translate(30, 15)">
+      <rect width="20" height="20" rx="3" fill="#3B82F6" opacity="0.2"/>
+      <rect x="2" y="2" width="7" height="10" rx="1" fill="#60A5FA"/>
+      <rect x="11" y="2" width="7" height="6" rx="1" fill="#60A5FA"/>
+      <rect x="2" y="14" width="7" height="4" rx="1" fill="#60A5FA"/>
+      <rect x="11" y="10" width="7" height="8" rx="1" fill="#60A5FA"/>
+      
+      <g transform="translate(35, 0)" opacity="0.4">
+        <rect x="0" y="0" width="8" height="8" rx="1" fill="#9CA3AF"/>
+        <rect x="11" y="0" width="8" height="8" rx="1" fill="#9CA3AF"/>
+        <rect x="0" y="11" width="8" height="8" rx="1" fill="#9CA3AF"/>
+        <rect x="11" y="11" width="8" height="8" rx="1" fill="#9CA3AF"/>
+      </g>
+    </g>
+
+    <g transform="translate(900, 12)">
+      <rect width="130" height="26" rx="6" fill="#1A1A1E" stroke="#2E2E35"/>
+      <text x="15" y="17" font-family="system-ui, sans-serif" font-size="12" fill="#F3F4F6">Sort: Date Taken</text>
+      <path d="M110 11 L115 16 L120 11" fill="none" stroke="#9CA3AF" stroke-width="1.5"/>
+
+      <g transform="translate(145, 0)">
+        <rect width="95" height="26" rx="6" fill="#1A1A1E" stroke="#3B82F6"/>
+        <circle cx="15" cy="13" r="3" fill="#60A5FA"/>
+        <text x="28" y="17" font-family="system-ui, sans-serif" font-size="12" fill="#60A5FA" font-weight="600">Filters (2)</text>
+      </g>
+    </g>
+  </g>
+
+
+  <g transform="translate(30, 150)">
+    <rect width="265" height="360" rx="8" fill="url(#shimmer)"/>
+    <rect x="10" y="10" width="245" height="340" rx="6" fill="url(#gradient1)" opacity="0.85"/>
+    <rect x="0" y="0" width="265" height="360" rx="8" fill="#000000" opacity="0.2"/>
+    <rect x="15" y="15" width="20" height="20" rx="4" fill="#3B82F6"/>
+    <path d="M19 21 L23 25 L31 17" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="0" y="310" width="265" height="50" rx="0" fill="url(#shimmer)" opacity="0.9"/>
+    <text x="15" y="340" font-family="system-ui, sans-serif" font-size="12" fill="#FFFFFF" font-weight="500">IMG_4092.RAW</text>
+
+    <g transform="translate(0, 385)">
+      <rect width="265" height="235" rx="8" fill="url(#shimmer)"/>
+      <rect x="10" y="10" width="245" height="215" rx="6" fill="url(#gradient3)" opacity="0.7"/>
+      <rect x="15" y="15" width="20" height="20" rx="4" fill="#000000" opacity="0.4" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(320, 150)">
+    <rect width="265" height="190" rx="8" fill="url(#shimmer)"/>
+    <rect x="10" y="10" width="245" height="170" rx="6" fill="url(#gradient2)" opacity="0.75"/>
+    <rect x="15" y="15" width="20" height="20" rx="4" fill="#000000" opacity="0.4" stroke="#FFFFFF" stroke-width="2"/>
+
+    <g transform="translate(0, 215)">
+      <rect width="265" height="405" rx="8" fill="url(#shimmer)"/>
+      <rect x="10" y="10" width="245" height="385" rx="6" fill="url(#gradient1)" opacity="0.5"/>
+      <rect x="15" y="15" width="20" height="20" rx="4" fill="#000000" opacity="0.4" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(610, 150)">
+    <rect width="265" height="310" rx="8" fill="url(#shimmer)"/>
+    <rect x="10" y="10" width="245" height="290" rx="6" fill="url(#gradient3)" opacity="0.6"/>
+    <rect x="15" y="15" width="20" height="20" rx="4" fill="#000000" opacity="0.4" stroke="#FFFFFF" stroke-width="2"/>
+
+    <g transform="translate(0, 335)">
+      <rect width="265" height="285" rx="8" fill="url(#shimmer)"/>
+      <rect x="10" y="10" width="245" height="265" rx="6" fill="url(#gradient2)" opacity="0.4"/>
+      <rect x="15" y="15" width="20" height="20" rx="4" fill="#000000" opacity="0.4" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(900, 150)">
+    <rect width="265" height="240" rx="8" fill="url(#shimmer)"/>
+    <rect x="10" y="10" width="245" height="220" rx="6" fill="url(#gradient1)" opacity="0.7"/>
+    <rect x="15" y="15" width="20" height="20" rx="4" fill="#000000" opacity="0.4" stroke="#FFFFFF" stroke-width="2"/>
+
+    <g transform="translate(0, 265)">
+      <rect width="265" height="355" rx="8" fill="url(#shimmer)"/>
+      <rect x="10" y="10" width="245" height="335" rx="6" fill="url(#gradient3)" opacity="0.8"/>
+      <rect x="15" y="15" width="20" height="20" rx="4" fill="#000000" opacity="0.4" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+  </g>
+
+
+  <g transform="translate(860, 710)" filter="url(#drop-shadow)">
+    <rect width="310" height="70" rx="12" fill="#1A1A1E" stroke="#2E2E35" stroke-width="1.5"/>
+    
+    <circle cx="35" cy="35" r="16" fill="none" stroke="#2E2E35" stroke-width="3"/>
+    <path d="M35 19 A 16 16 0 0 1 51 35" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+    
+    <text x="65" y="32" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#F3F4F6">Uploading 42 items...</text>
+    <text x="65" y="48" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Batch Progress: 68% completed</text>
+
+    <line x1="65" y1="56" x2="285" y2="56" stroke="#2E2E35" stroke-width="4" stroke-linecap="round"/>
+    <line x1="65" y1="56" x2="215" y2="56" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+</svg>
